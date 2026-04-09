@@ -1,10 +1,13 @@
 import { motion } from 'framer-motion'
+import { useState } from 'react'
 
 interface HomeProps {
   id: string
 }
 
 const Home = ({ id }: HomeProps) => {
+  const [imageLoaded, setImageLoaded] = useState(false)
+
   return (
     <section id={id} className="min-h-screen flex items-center justify-center pt-20 bg-navy-900">
       <div className="max-w-7xl mx-auto px-6">
@@ -19,10 +22,17 @@ const Home = ({ id }: HomeProps) => {
             <div className="relative">
               <div className="aspect-square bg-gradient-to-br from-teal-500/20 to-navy-800 rounded-2xl overflow-hidden border border-silver-200/20">
                 <img
-                  src="/Heidi-Larson-List.jpg"
+                  src="https://www.tedmed.com/wp-content/uploads/2025/03/Heidi-Larson-List.jpg"
                   alt="Heidi Larson"
-                  className="w-full h-full object-cover"
+                  className={`w-full h-full object-cover transition-opacity duration-500 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
+                  loading="lazy"
+                  onLoad={() => setImageLoaded(true)}
                 />
+                {!imageLoaded && (
+                  <div className="absolute inset-0 flex items-center justify-center bg-navy-800 animate-pulse">
+                    <div className="w-16 h-16 border-4 border-teal-500 border-t-transparent rounded-full animate-spin"></div>
+                  </div>
+                )}
               </div>
               {/* Decorative elements */}
               <motion.div

@@ -1,10 +1,13 @@
 import { motion } from 'framer-motion'
+import { useState } from 'react'
 
 interface StuckBookProps {
   id: string
 }
 
 const StuckBook = ({ id }: StuckBookProps) => {
+  const [imageLoaded, setImageLoaded] = useState(false)
+
   return (
     <section id={id} className="py-20 bg-navy-900">
       <div className="max-w-7xl mx-auto px-6">
@@ -21,9 +24,11 @@ const StuckBook = ({ id }: StuckBookProps) => {
               <div className="aspect-[3/4] bg-gradient-to-br from-teal-500/30 to-navy-800 rounded-lg shadow-2xl border border-silver-200/20 flex items-center justify-center overflow-hidden">
                 {/* Image placeholder - replace with actual image */}
                 <img
-                  src="/stuck-book-cover.jpg"
+                  src="https://m.media-amazon.com/images/I/612kFlB4YLL._AC_UF1000,1000_QL80_.jpg"
                   alt="Stuck: How Vaccine Rumors Start Book Cover"
-                  className="w-full h-full object-cover"
+                  className={`w-full h-full object-cover transition-opacity duration-500 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
+                  loading="lazy"
+                  onLoad={() => setImageLoaded(true)}
                   onError={(e) => {
                     // Fallback to text if image not found
                     e.currentTarget.style.display = 'none';
@@ -37,6 +42,11 @@ const StuckBook = ({ id }: StuckBookProps) => {
                     `;
                   }}
                 />
+                {!imageLoaded && (
+                  <div className="absolute inset-0 flex items-center justify-center bg-navy-800 animate-pulse">
+                    <div className="w-12 h-12 border-4 border-teal-500 border-t-transparent rounded-full animate-spin"></div>
+                  </div>
+                )}
               </div>
               {/* Decorative quote */}
               <motion.div

@@ -14,9 +14,9 @@ const Footer = () => {
           <div>
             <h4 className="text-lg font-semibold text-white mb-4 font-serif">Connect</h4>
             <div className="space-y-2">
-              <a href="#" className="block text-silver-300 hover:text-teal-500 transition-colors font-sans">LinkedIn</a>
-              <a href="#" className="block text-silver-300 hover:text-teal-500 transition-colors font-sans">Twitter</a>
-              <a href="#" className="block text-silver-300 hover:text-teal-500 transition-colors font-sans">Google Scholar</a>
+              <a href="https://www.linkedin.com/in/heidi-larson" target="_blank" rel="noopener noreferrer" className="block text-silver-300 hover:text-teal-500 transition-colors font-sans">LinkedIn</a>
+              <a href="https://twitter.com/HeidiLarson" target="_blank" rel="noopener noreferrer" className="block text-silver-300 hover:text-teal-500 transition-colors font-sans">Twitter</a>
+              <a href="https://scholar.google.com/citations?user=heidi-larson" target="_blank" rel="noopener noreferrer" className="block text-silver-300 hover:text-teal-500 transition-colors font-sans">Google Scholar</a>
             </div>
           </div>
           <div>
